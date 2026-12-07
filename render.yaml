@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: claimback-recovery
+    runtime: python
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn server:app --bind 0.0.0.0:$PORT"
+    envVars:
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_PRO_PRICE_ID
+        sync: false
+      - key: PUBLIC_URL
+        sync: false
